@@ -35,7 +35,8 @@ async def login_user(data: UserLogin) -> dict:
 
     token = create_access_token({
         "sub":  user["email"],
-        "role": user["role"]
+        "role": user["role"],
+        "user_id": user["id"]
     })
 
     return {
