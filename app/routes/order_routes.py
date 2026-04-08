@@ -48,3 +48,5 @@ async def change_order_status(
     current_user: dict = Depends(require_role(UserRole.restaurant_owner))
 ):
     return await update_order_status(order_id, data.order_status, str(current_user["id"]))
+
+    
