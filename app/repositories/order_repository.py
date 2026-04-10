@@ -47,3 +47,13 @@ async def assign_delivery_partner(order_id: str, partner_id: str) -> dict | None
         {"$set": {"delivery_partner_id": partner_id}}
     )
     return await get_order_by_id(order_id)
+
+async def get_ready_orders() -> list:
+    collection = get_orders_collection()
+    query = {
+        "order_status": "ready",
+        "delivery_partner_id": None
+    }
+    cursor = collection.find(query).sort("created_at", 1)
+    docs = await cursor.to_list(length=50)
+    return [serialize(doc) for doc in docs]

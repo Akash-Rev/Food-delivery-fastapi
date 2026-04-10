@@ -40,7 +40,7 @@ async def upload_image(file: UploadFile, folder: str) -> str:
         contents,
         folder          = folder,
         resource_type   = "image",
-        transformation  = [{"width": 800, "crop": "limit"}]  # auto resize
+        transformation  = [{"width": 800, "crop": "limit"}]  
     )
 
     return result["secure_url"]

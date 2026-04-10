@@ -9,7 +9,7 @@ from app.enums import UserRole
 
 router = APIRouter(prefix="/orders", tags=["Orders"])
 
-# Customer places order
+
 @router.post("/")
 async def create_order(
     data: OrderCreate,
@@ -32,7 +32,6 @@ async def restaurant_orders(
 ):
     return await get_restaurant_orders(restaurant_id)
 
-# Get single order — customer, restaurant, or partner can view
 @router.get("/{order_id}")
 async def get_single_order(
     order_id: str,

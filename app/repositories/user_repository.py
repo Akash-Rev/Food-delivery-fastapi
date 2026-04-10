@@ -12,7 +12,7 @@ async def create_user(user_data: dict) -> dict:
     collection = get_users_collection()
     user_data["created_at"] = datetime.now(timezone.utc)
     result = await collection.insert_one(user_data)
-    doc = await collection.find_one({"_id": result.inserted_id})
+    doc = await collection.find_one({"_id": result.inserted_id}) 
     return serialize(doc)
 
 async def get_user_by_email(email: str) -> dict | None:

@@ -32,8 +32,5 @@ async def login(data: UserLogin, request: Request):
 
 
 @router.post("/logout")
-async def logout(
-    token: str = Depends(oauth2_scheme),
-    current_user: dict = Depends(get_current_user)
-):
-    return await logout_user(token)
+async def logout(current_user: dict = Depends(get_current_user)):
+    return await logout_user()

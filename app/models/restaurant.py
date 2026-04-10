@@ -8,8 +8,6 @@ class RestaurantCreate(BaseModel):
     phone: str
     address: str
     city: str
-    latitude: float
-    longitude: float
     cuisine_type: str
     delivery_time_in_minutes: int
 
@@ -29,8 +27,6 @@ class RestaurantResponse(BaseModel):
     phone: str
     address: str
     city: str
-    latitude: float
-    longitude: float
     cuisine_type: str
     rating: float
     delivery_time_in_minutes: int

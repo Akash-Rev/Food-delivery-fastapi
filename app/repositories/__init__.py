@@ -21,10 +21,3 @@ from .delivery_partner_repository import (
     update_partner_location, update_partner_availability,
     get_available_partners, update_partner_earnings
 )
-from .review_repository import (
-    create_review, get_reviews_by_restaurant, get_review_by_order
-)
-from .promotion_repository import (
-    create_promotion, get_promotion_by_code, increment_used_count,
-    get_all_promotions
-)

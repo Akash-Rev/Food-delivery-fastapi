@@ -2,7 +2,6 @@ from app.repositories.user_repository import create_user, get_user_by_email
 from app.core.security import hash_password, verify_password, create_access_token
 from app.models.user import UserRegister, UserLogin
 from app.repositories.delivery_partner_repository import create_delivery_partner
-from app.utils.redis_helper import blacklist_token
 from app.enums import UserRole
 from fastapi import HTTPException, status
 
@@ -17,7 +16,7 @@ async def register_user(data: UserRegister) -> dict:
     user_dict = data.model_dump()
     user_dict["password"] = hash_password(user_dict["password"])
     user = await create_user(user_dict)
-    user_id = user["id"]  # ← was str(user["_id"])
+    user_id = user["id"]  
 
     if data.role == UserRole.delivery_partner:
         await create_delivery_partner({"user_id": user_id})
@@ -47,7 +46,5 @@ async def login_user(data: UserLogin) -> dict:
     }
 
 
-async def logout_user(token: str) -> dict:
-    """Blacklist the token so it cannot be used again."""
-    await blacklist_token(token, expire_seconds=3600)
+async def logout_user() -> dict:
     return {"message": "Logged out successfully"}
